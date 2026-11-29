@@ -1,0 +1,591 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANTHA — Agent IA Universel</title>
+  <link rel="icon" type="image/png" href="asset/images/logo.png" />
+  <link rel="stylesheet" href="CSS/style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ANTHA" />
+  <link rel="apple-touch-icon" href="asset/images/logo.png" />
+</head>
+<body>
+  <!-- SPLASH SCREEN 3D ANTHA -->
+  <div id="antha-splash" class="splash-overlay">
+    <div class="splash-grid-bg"></div>
+    <div class="splash-stage">
+      <div class="orbit-system">
+        <div class="orbit-ring ring-1"></div>
+        <div class="orbit-ring ring-2"></div>
+        <div class="orbit-ring ring-3"></div>
+        <div class="core-glow"></div>
+
+        <div class="logo-3d-card" id="splashLogoCard">
+          <img src="asset/images/logo.png" alt="Logo ANTHA" class="splash-logo-img" />
+        </div>
+      </div>
+
+      <h1 class="splash-title">ANTHA</h1>
+      <p class="splash-subtitle">AGENT IA UNIVERSEL • SYSTÈME MULTIPLATEFORME</p>
+
+      <div class="splash-loader-box">
+        <div class="loader-header">
+          <span id="splash-status-text">Initialisation de l'univers ANTHA...</span>
+          <span id="splash-percent">0%</span>
+        </div>
+        <div class="loader-track">
+          <div id="splash-bar-fill" class="loader-fill"></div>
+        </div>
+      </div>
+
+      <p class="splash-credit">Créé par <strong>Nazareth SK</strong></p>
+    </div>
+  </div>
+
+  <!-- ÉCRAN D'AUTHENTIFICATION NEUMORPHIQUE (CONNEXION / INSCRIPTION / MOT DE PASSE OUBLIÉ) -->
+  <section id="authScreen" class="auth-screen" style="display:none;">
+    <div class="neu-card">
+      <div class="neu-logo-ring">
+        <img src="asset/images/logo.png" alt="Logo ANTHA" />
+      </div>
+
+      <!-- VUE 1 : CONNEXION -->
+      <div id="authLoginView" style="width:100%;">
+        <div class="neu-title">ANTHA</div>
+        <div class="neu-subtitle">Connexion à votre espace intelligent</div>
+
+        <form class="neu-form" onsubmit="soumettreConnexionEmail(event)">
+          <div class="neu-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            <input id="loginEmail" type="email" placeholder="Adresse email" required autocomplete="email" />
+          </div>
+
+          <div class="neu-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <input id="loginPassword" type="password" placeholder="Mot de passe" autocomplete="current-password" />
+            <button
+              type="button"
+              class="eye-toggle-btn"
+              aria-label="Afficher le mot de passe"
+              onclick="basculerVisibiliteMotDePasse('loginPassword', this)"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+
+          <button type="submit" class="neu-submit-btn">Se connecter</button>
+
+          <button
+            type="button"
+            class="neu-link-btn"
+            style="margin-top:4px; padding:8px 10px; border-radius:999px; border:1px solid rgba(22,139,255,0.35); background:rgba(22,139,255,0.1); color:#93c5fd;"
+            onclick="connexionDirecteParMail()"
+          >
+            Continuer directement avec mon mail
+          </button>
+        </form>
+
+        <div class="neu-links">
+          <button type="button" class="neu-link-btn" onclick="basculerVueAuth('forgot')">Mot de passe oublié ?</button>
+          <span>ou</span>
+          <button type="button" class="neu-link-btn" onclick="basculerVueAuth('signup')">Créer un compte</button>
+        </div>
+      </div>
+
+      <!-- VUE 2 : INSCRIPTION -->
+      <div id="authSignupView" style="width:100%; display:none;">
+        <div class="neu-title">CRÉER UN COMPTE</div>
+        <div class="neu-subtitle">Votre espace privé et sécurisé ANTHA</div>
+
+        <form class="neu-form" onsubmit="soumettreInscriptionEmail(event)">
+          <div class="neu-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <input id="signupNom" type="text" placeholder="Nom complet" required autocomplete="name" />
+          </div>
+
+          <div class="neu-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            <input id="signupEmail" type="email" placeholder="Adresse email" required autocomplete="email" />
+          </div>
+
+          <div class="neu-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <input id="signupPassword" type="password" placeholder="Mot de passe (6 car. min.)" minlength="6" required autocomplete="new-password" />
+            <button
+              type="button"
+              class="eye-toggle-btn"
+              aria-label="Afficher le mot de passe"
+              onclick="basculerVisibiliteMotDePasse('signupPassword', this)"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+
+          <button type="submit" class="neu-submit-btn">S'inscrire</button>
+        </form>
+
+        <div class="neu-links">
+          <span>Déjà inscrit ?</span>
+          <button type="button" class="neu-link-btn" onclick="basculerVueAuth('login')">Se connecter</button>
+        </div>
+      </div>
+
+      <!-- VUE 3 : MOT DE PASSE OUBLIÉ -->
+      <div id="authForgotView" style="width:100%; display:none;">
+        <div class="neu-title">RÉCUPÉRATION</div>
+        <div class="neu-subtitle">Recevez un code à 6 chiffres par email</div>
+
+        <form id="forgotStep1Form" class="neu-form" onsubmit="demanderCodeOtpMail(event)">
+          <div class="neu-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            <input id="forgotEmail" type="email" placeholder="Votre email de compte" required autocomplete="email" />
+          </div>
+          <button type="submit" class="neu-submit-btn">Envoyer le code</button>
+        </form>
+
+        <form id="forgotStep2Form" class="neu-form" style="display:none; margin-top:12px;" onsubmit="validerNouveauMotDePasseOtp(event)">
+          <div class="neu-input-wrap">
+            <input id="forgotCode" type="text" inputmode="numeric" maxlength="6" placeholder="Code à 6 chiffres reçu par mail" required />
+          </div>
+          <div class="neu-input-wrap">
+            <input id="forgotNewPassword" type="password" placeholder="Nouveau mot de passe (6 car. min.)" minlength="6" required />
+            <button
+              type="button"
+              class="eye-toggle-btn"
+              aria-label="Afficher le mot de passe"
+              onclick="basculerVisibiliteMotDePasse('forgotNewPassword', this)"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+          <button type="submit" class="neu-submit-btn">Valider le mot de passe</button>
+        </form>
+
+        <div class="neu-links">
+          <button type="button" class="neu-link-btn" onclick="basculerVueAuth('login')">Retour à la connexion</button>
+        </div>
+      </div>
+
+      <div id="authFeedback" class="neu-feedback"></div>
+    </div>
+  </section>
+
+  <!-- APPLICATION PRINCIPALE ANTHA -->
+  <div class="phone-frame" id="appShell">
+    <div class="top-bar">
+      <div class="brand">
+        <img
+          src="asset/images/logo.png"
+          alt="Logo ANTHA"
+          class="brand-logo"
+          id="brandLogo"
+        />
+        <div class="brand-meta">
+          <span class="brand-title">ANTHA</span>
+          <span class="brand-sub">AGENT IA UNIVERSEL</span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="btn-sm btn-cancel"
+        id="logoutBtn"
+        style="display:none;"
+        onclick="deconnecterUtilisateur()"
+      >
+        Déconnexion
+      </button>
+    </div>
+
+    <div class="mode-switch">
+      <button type="button" class="mode-btn active" id="btnConnecte" onclick="setMode('connecte', true)">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+          <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+          <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+          <circle cx="12" cy="20" r="1" fill="currentColor" stroke="none" />
+        </svg>
+        <span>Connecté</span>
+      </button>
+      <button type="button" class="mode-btn" id="btnHorsLigne" onclick="setMode('hors_ligne', true)">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="2" />
+          <rect x="9" y="9" width="6" height="6" />
+          <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2" />
+        </svg>
+        <span>Hors ligne</span>
+      </button>
+    </div>
+
+    <div class="audio-bar" id="audioBar">
+      <span class="audio-label" id="audioStatusLabel">Lecture vocale : active</span>
+      <div class="audio-controls">
+        <select
+          id="langueAntha"
+          onchange="changerLangueAntha(this.value)"
+          aria-label="Langue d'ANTHA"
+          style="padding:4px 8px; border-radius:999px; border:1px solid rgba(22,139,255,0.4); background:var(--bg-elevated); color:#e2e8f0; font-size:10.5px; font-weight:600; cursor:pointer;"
+        >
+          <option value="auto" selected>Auto</option>
+          <option value="fr">Français</option>
+          <option value="ln">Lingala</option>
+          <option value="kg">Kikongo ya leta</option>
+          <option value="sw">Swahili</option>
+          <option value="lua">Tshiluba</option>
+          <option value="en">Anglais</option>
+        </select>
+        <button type="button" class="audio-btn" id="toggleAudioBtn" onclick="toggleSonAntha()">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <span>Son ON</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- VUE 1 : CHAT & VOIX -->
+    <div class="view-container active" id="view-chat">
+      <div class="chat-area" id="chatArea">
+        <div class="msg antha">Bonjour, je suis ANTHA, votre agent IA.</div>
+      </div>
+
+      <div class="input-bar">
+        <button type="button" class="mic-btn" id="micBtn" title="Parler à ANTHA" aria-label="Parler à ANTHA" onclick="toggleDictee()">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="9" y="2" width="6" height="11" rx="3" />
+            <path d="M5 10a7 7 0 0 0 14 0" />
+            <line x1="12" y1="17" x2="12" y2="22" />
+            <line x1="8" y1="22" x2="16" y2="22" />
+          </svg>
+        </button>
+        <input
+          id="msgInput"
+          type="text"
+          placeholder="Demande à ANTHA..."
+          onkeydown="if(event.key==='Enter') envoyerMessage()"
+        />
+        <button type="button" class="send-btn" title="Envoyer" aria-label="Envoyer" onclick="envoyerMessage()">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13" />
+            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+          </svg>
+          <span>Envoyer</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- VUE 2 : DISCUSSIONS & MÉMOIRE -->
+    <div class="view-container" id="view-discussions">
+      <div class="panel-pad">
+        <div class="card">
+          <div class="card-title">Discussions & Mémoire</div>
+          <div class="confirm-actions" style="margin-top:10px; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn-sm btn-approve" onclick="demarrerNouvelleDiscussion()">Nouvelle</button>
+            <button type="button" class="btn-sm btn-approve" id="searchToggleBtn" onclick="basculerBarreRecherche()">Recherche</button>
+            <button type="button" class="btn-sm btn-cancel" onclick="chargerMemoire()">Actualiser</button>
+            <button type="button" class="btn-sm btn-danger-sm" onclick="viderMemoire()">Vider</button>
+          </div>
+
+          <div id="memorySearchBox" class="memory-search-box" style="display:flex; margin-top:10px;">
+            <input
+              type="text"
+              id="memorySearchInput"
+              class="memory-search-input"
+              placeholder="Rechercher dans les titres ou messages..."
+              oninput="filtrerConversationsMemoire()"
+            />
+            <button
+              type="button"
+              class="btn-sm btn-cancel"
+              id="clearSearchBtn"
+              onclick="effacerRechercheMemoire()"
+              style="display:none;"
+            >
+              Effacer
+            </button>
+          </div>
+
+          <div class="meta" style="margin-top:8px;">
+            Clique sur le titre d'une discussion pour la rouvrir dans le chat, ou utilise Recherche pour retrouver un échange.
+          </div>
+
+          <div class="confirm-actions" style="margin-top:10px;">
+            <button type="button" class="btn-sm btn-cancel" id="autoToggleBtn" onclick="basculerAutomatisation()">
+              Automatisation : ...
+            </button>
+          </div>
+        </div>
+
+        <div id="memoryList" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="meta">Chargement des discussions et de la mémoire...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VUE 3 : ACCÈS & PERMISSIONS -->
+    <div class="view-container" id="view-acces">
+      <div class="panel-pad">
+        <div class="card">
+          <div class="card-header-row">
+            <div class="card-title">Donner ou retirer les accès à ANTHA</div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-sm btn-approve" onclick="definirToutesPermissions(true)">Tout autoriser</button>
+              <button type="button" class="btn-sm btn-danger-sm" onclick="definirToutesPermissions(false)">Tout retirer</button>
+            </div>
+          </div>
+          <div class="meta">
+            Chaque accès est contrôlé par toi à tout moment. Les actions sensibles demandent toujours confirmation.
+          </div>
+        </div>
+
+        <div id="permissionsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+    </div>
+
+    <!-- VUE 4 : UNIVERS & APPRENTISSAGE (6 USAGES + RECHERCHE MÉTIER) -->
+    <div class="view-container" id="view-univers">
+      <div class="panel-pad">
+        <div class="card">
+          <div class="card-header-row">
+            <div class="card-title">Univers d'apprentissage & d'usage</div>
+            <span class="badge" id="activeContextBadge">Contexte : Standard</span>
+          </div>
+          <div class="meta">
+            Choisis un des 6 domaines ou recherche un métier à apprendre pour lancer un parcours guidé avec ANTHA.
+          </div>
+
+          <!-- Recherche d'un métier à apprendre -->
+          <div style="display:flex; gap:8px; margin-top:12px;">
+            <input
+              type="text"
+              id="rechercheMetierInput"
+              placeholder="Rechercher un métier à apprendre (ex. carrelage, électricité, gestion)..."
+              onkeydown="if(event.key==='Enter') lancerRechercheMetier()"
+              style="flex:1; padding:9px 12px; border-radius:10px; border:1px solid rgba(22,139,255,0.35); background:var(--bg-elevated); color:#e2e8f0; font-size:12.5px;"
+            />
+            <button
+              type="button"
+              class="btn-sm btn-approve"
+              id="btnRechercherMetier"
+              onclick="lancerRechercheMetier()"
+            >
+              Rechercher un métier
+            </button>
+          </div>
+
+          <!-- 6 usages principaux -->
+          <div class="grid-2" style="margin-top:12px;">
+            <div class="context-card" id="ctx-entrepreneuriat" onclick="activerContexteUnivers('entrepreneuriat')">
+              <strong>1. Entrepreneuriat</strong>
+              <span>Lancer un business, vendre, calculer ses marges et gérer ses clients.</span>
+              <div class="context-actions">
+                <button type="button" class="btn-sm btn-approve" onclick="event.stopPropagation(); lancerActionContexte('entrepreneuriat', 'parcours')">Cours business</button>
+                <button type="button" class="btn-sm btn-cancel" onclick="event.stopPropagation(); lancerActionContexte('entrepreneuriat', 'plan')">Plan d'action</button>
+              </div>
+            </div>
+
+            <div class="context-card" id="ctx-langues" onclick="activerContexteUnivers('langues')">
+              <strong>2. Cours de langues</strong>
+              <span>Pratiquer le français, l'anglais et les langues locales au quotidien.</span>
+              <div class="context-actions">
+                <button type="button" class="btn-sm btn-approve" onclick="event.stopPropagation(); lancerActionContexte('langues', 'lecon')">Nouvelle leçon</button>
+                <button type="button" class="btn-sm btn-cancel" onclick="event.stopPropagation(); lancerActionContexte('langues', 'dialogue')">Dialogue guidé</button>
+              </div>
+            </div>
+
+            <div class="context-card" id="ctx-metiers" onclick="activerContexteUnivers('metiers')">
+              <strong>3. Apprendre un métier</strong>
+              <span>Découvrir les étapes, outils et bonnes pratiques d'un métier concret.</span>
+              <div class="context-actions">
+                <button type="button" class="btn-sm btn-approve" onclick="event.stopPropagation(); focusRechercheMetier()">Chercher métier</button>
+                <button type="button" class="btn-sm btn-cancel" onclick="event.stopPropagation(); lancerActionContexte('metiers', 'bases')">Bases métiers</button>
+              </div>
+            </div>
+
+            <div class="context-card" id="ctx-psychologie" onclick="activerContexteUnivers('psychologie')">
+              <strong>4. Soutien psy & Bien-être</strong>
+              <span>Gérer le stress, renforcer sa confiance et structurer son mental.</span>
+              <div class="context-actions">
+                <button type="button" class="btn-sm btn-approve" onclick="event.stopPropagation(); lancerActionContexte('psychologie', 'apaisement')">Exercice calme</button>
+                <button type="button" class="btn-sm btn-cancel" onclick="event.stopPropagation(); lancerActionContexte('psychologie', 'clarte')">Faire le point</button>
+              </div>
+            </div>
+
+            <div class="context-card" id="ctx-sante" onclick="activerContexteUnivers('sante')">
+              <strong>5. Santé & Prévention</strong>
+              <span>Repères hygiène, sommeil, alimentation et prévention au quotidien.</span>
+              <div class="context-actions">
+                <button type="button" class="btn-sm btn-approve" onclick="event.stopPropagation(); lancerActionContexte('sante', 'prevention')">Guide prévention</button>
+                <button type="button" class="btn-sm btn-cancel" onclick="event.stopPropagation(); lancerActionContexte('sante', 'habitudes')">Bonnes habitudes</button>
+              </div>
+            </div>
+
+            <div class="context-card" id="ctx-travail_ecole" onclick="activerContexteUnivers('travail_ecole')">
+              <strong>6. École, Travail & Affaires</strong>
+              <span>Révisions, rapports, suivi de dossiers et organisation quotidienne.</span>
+              <div class="context-actions">
+                <button type="button" class="btn-sm btn-approve" onclick="event.stopPropagation(); lancerActionContexte('travail_ecole', 'fiche')">Fiche / Rapport</button>
+                <button type="button" class="btn-sm btn-cancel" onclick="event.stopPropagation(); lancerActionContexte('travail_ecole', 'organisation')">Organisation</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VUE 5 : ADMINISTRATION COMPTES & SIGNALEMENTS (VISIBLE POUR ROLE ADMIN) -->
+    <div class="view-container" id="view-admin">
+      <div class="panel-pad">
+        <div class="card">
+          <div class="card-header-row">
+            <div class="card-title">Administration des comptes</div>
+            <button type="button" class="btn-sm btn-approve" onclick="chargerDashboardAdmin()">Actualiser</button>
+          </div>
+          <div class="meta">Suivi des comptes créés, gestion des rôles et contrôle du blocage d'accès.</div>
+
+          <div class="admin-stats-grid" style="margin-top:10px;">
+            <div class="admin-stat-box">
+              <div class="admin-stat-val" id="adminTotalComptes">0</div>
+              <div class="admin-stat-lbl">Comptes créés</div>
+            </div>
+            <div class="admin-stat-box">
+              <div class="admin-stat-val" id="adminComptesActifs">0</div>
+              <div class="admin-stat-lbl">Actifs</div>
+            </div>
+            <div class="admin-stat-box">
+              <div class="admin-stat-val" id="adminComptesBloques">0</div>
+              <div class="admin-stat-lbl">Bloqués</div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+            <input
+              type="text"
+              id="adminRechercheInput"
+              placeholder="Rechercher un compte (email, nom, rôle)..."
+              oninput="filtrerComptesAdmin()"
+              style="flex:1; min-width:170px; padding:8px 10px; border-radius:10px; border:1px solid rgba(22,139,255,0.35); background:var(--bg-elevated); color:#e2e8f0; font-size:12px;"
+            />
+            <select
+              id="adminFiltreStatut"
+              onchange="filtrerComptesAdmin()"
+              aria-label="Filtrer par statut"
+              style="padding:8px 10px; border-radius:10px; border:1px solid rgba(22,139,255,0.35); background:var(--bg-elevated); color:#e2e8f0; font-size:12px;"
+            >
+              <option value="tous">Tous</option>
+              <option value="actifs">Actifs</option>
+              <option value="bloques">Bloqués</option>
+              <option value="admins">Admins</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="adminComptesList" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="meta">Chargement des comptes...</div>
+        </div>
+
+        <!-- SIGNALEMENTS CRITIQUES (RÉSERVÉ AUX ADMINISTRATEURS) -->
+        <div class="card" style="margin-top:14px;">
+          <div class="card-header-row">
+            <div>
+              <div class="card-title">Signalements critiques</div>
+              <div class="meta">Alertes automatiques (suicide, vol, crime, actes dangereux) réservées aux administrateurs.</div>
+            </div>
+            <button type="button" class="btn-sm btn-cancel" onclick="chargerDashboardAdmin()">Actualiser</button>
+          </div>
+
+          <div id="adminSignalementsList" style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
+            <div class="meta">Chargement des signalements...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barre de navigation inférieure -->
+    <div class="bottom-nav">
+      <button type="button" class="nav-btn active" id="nav-chat" onclick="switchView('chat')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+        <span>Agent</span>
+      </button>
+      <button type="button" class="nav-btn" id="nav-discussions" onclick="switchView('discussions')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          <path d="M12 6l4 4" />
+          <path d="M10 12l6-6" />
+        </svg>
+        <span>Discussions</span>
+      </button>
+      <button type="button" class="nav-btn" id="nav-univers" onclick="switchView('univers')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="12 2 2 7 12 12 22 7 12 2" />
+          <polyline points="2 17 12 22 22 17" />
+          <polyline points="2 12 12 17 22 12" />
+        </svg>
+        <span>Univers</span>
+      </button>
+      <button type="button" class="nav-btn" id="nav-admin" style="display:none;" onclick="switchView('admin')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+        <span>Admin</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- BANNIÈRE D'INSTALLATION PWA -->
+  <div id="pwaInstallBanner" style="display:none; position:fixed; left:12px; right:12px; bottom:76px; z-index:9999; background:#111827; color:#f8fafc; border:1px solid rgba(22,139,255,0.5); border-radius:14px; padding:12px 14px; box-shadow:0 10px 30px rgba(0,0,0,0.45);">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <img src="asset/images/logo.png" alt="ANTHA" style="width:36px; height:36px; border-radius:8px; object-fit:cover;" />
+        <div>
+          <div style="font-weight:700; font-size:13px;">Souhaitez-vous installer l'app ?</div>
+          <div id="pwaInstallHint" style="font-size:11.5px; color:#cbd5e1; margin-top:2px;">Ajouter ANTHA sur votre écran d'accueil.</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:6px; flex-shrink:0;">
+        <button type="button" id="pwaInstallConfirmBtn" class="btn-sm btn-approve">Installer</button>
+        <button type="button" id="pwaInstallDismissBtn" class="btn-sm btn-cancel">Plus tard</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="JS/app.js" defer></script>
+</body>
+</html>
